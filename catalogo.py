@@ -345,7 +345,7 @@ with t4:
                 st.success("✅")
                 fotos = st.file_uploader(T["fotos"], type=["png", "jpg", "jpeg", "webp"], accept_multiple_files=True)
                 video_p = st.file_uploader(T["video"], type=["mp4", "mov", "webm"])
-                nome_auto = os.path.splitext(fotos.name).replace("_", " ").title() if fotos else ""
+                nome_auto = os.path.splitext(fotos[0].name)[0].replace("_", " ").title() if fotos else ""
                 pn = st.text_input("Nome / Name:", value=nome_auto)
                 pc = st.text_input("Categoria / Category:", value="Geral")
                 pd = st.text_input("Descrição / Description:")
